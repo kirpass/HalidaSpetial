@@ -1,0 +1,301 @@
+﻿<Window x:Class="SmakLivery.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:SmakLivery"
+        mc:Ignorable="d"
+        Loaded="Window_Loaded"
+        Title="🏋️ Фитнес-трекер" Height="600" Width="1000"
+        Background="#F5F5F5"
+        WindowStartupLocation="CenterScreen">
+
+    <Window.Resources>
+        <!-- Стиль для заголовков -->
+        <Style TargetType="TextBlock" x:Key="TitleStyle">
+            <Setter Property="FontSize" Value="22"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Foreground" Value="#2C3E50"/>
+            <Setter Property="Margin" Value="0,0,0,10"/>
+        </Style>
+
+        <!-- Стиль для кнопок -->
+        <!-- Стиль для кнопок (исправленный) -->
+        <Style TargetType="Button" x:Key="PrimaryButton">
+            <Setter Property="Background" Value="#3498DB"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Padding" Value="12,6"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" 
+                        CornerRadius="5" 
+                        Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#2980B9"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style TargetType="Button" x:Key="SecondaryButton">
+            <Setter Property="Background" Value="#95A5A6"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Padding" Value="12,6"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" 
+                        CornerRadius="5" 
+                        Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#7F8C8D"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style TargetType="Button" x:Key="DangerButton">
+            <Setter Property="Background" Value="#E74C3C"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Padding" Value="12,6"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" 
+                        CornerRadius="5" 
+                        Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#C0392B"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <!-- Стиль для TextBox -->
+        <Style TargetType="TextBox">
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Padding" Value="8,6"/>
+            <Setter Property="BorderBrush" Value="#BDC3C7"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TextBox">
+                        <Border BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                Background="{TemplateBinding Background}"
+                                CornerRadius="5">
+                            <ScrollViewer x:Name="PART_ContentHost" Margin="5,0"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsFocused" Value="True">
+                    <Setter Property="BorderBrush" Value="#3498DB"/>
+                    <Setter Property="BorderThickness" Value="2"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <!-- Стиль для заголовков ListView -->
+        <Style TargetType="GridViewColumnHeader">
+            <Setter Property="Background" Value="#34495E"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Padding" Value="10,8"/>
+            <Setter Property="BorderBrush" Value="#2C3E50"/>
+            <Setter Property="BorderThickness" Value="0,0,1,0"/>
+        </Style>
+
+        <!-- Анимация для кнопок -->
+        <Style TargetType="Button">
+            <Style.Triggers>
+                <EventTrigger RoutedEvent="MouseEnter">
+                    <BeginStoryboard>
+                        <Storyboard>
+                            <DoubleAnimation Duration="0:0:0.1" Storyboard.TargetProperty="Opacity" To="0.8"/>
+                        </Storyboard>
+                    </BeginStoryboard>
+                </EventTrigger>
+                <EventTrigger RoutedEvent="MouseLeave">
+                    <BeginStoryboard>
+                        <Storyboard>
+                            <DoubleAnimation Duration="0:0:0.1" Storyboard.TargetProperty="Opacity" To="1"/>
+                        </Storyboard>
+                    </BeginStoryboard>
+                </EventTrigger>
+            </Style.Triggers>
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="15">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Заголовок -->
+        <TextBlock Grid.Row="0" Text="🏃‍♂️ Фитнес-трекер" 
+                   Style="{StaticResource TitleStyle}"
+                   HorizontalAlignment="Center"
+                   Margin="0,0,0,20">
+            <TextBlock.Effect>
+                <DropShadowEffect BlurRadius="5" ShadowDepth="2" Opacity="0.2"/>
+            </TextBlock.Effect>
+        </TextBlock>
+
+        <!-- Меню - обновленный дизайн -->
+        <Menu Grid.Row="1" Background="#2C3E50" Foreground="White" Margin="0,0,0,15" Height="35">
+            <MenuItem Header="📋 Действия" Foreground="#2C3E50" Background="White">
+                <MenuItem Header="➕ Добавить активность" Command="{Binding AddCommand}"/>
+                <Separator/>
+                <MenuItem Header="🚪 Выход" Command="{Binding ExitCommand}"/>
+            </MenuItem>
+            <MenuItem Header="📊 Сортировка" Foreground="#2C3E50" Background="White">
+                <MenuItem Header="📅 По дате" Command="{Binding SortCommand}" CommandParameter="date"/>
+                <MenuItem Header="🏷️ По типу" Command="{Binding SortCommand}" CommandParameter="type"/>
+                <MenuItem Header="🔥 По калориям" Command="{Binding SortCommand}" CommandParameter="calories"/>
+                <MenuItem Header="👤 По пользователю" Command="{Binding SortCommand}" CommandParameter="full_name"/>
+            </MenuItem>
+        </Menu>
+
+        <!-- Панель поиска -->
+        <Border Grid.Row="2" Background="White" CornerRadius="8" Padding="10" Margin="0,0,0,15">
+            <Border.Effect>
+                <DropShadowEffect BlurRadius="5" ShadowDepth="2" Opacity="0.1"/>
+            </Border.Effect>
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Text="🔍 Поиск: " VerticalAlignment="Center" FontSize="14" FontWeight="Bold" Margin="0,0,10,0"/>
+                <TextBox Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}" 
+                         Width="250" Margin="0,0,10,0"/>
+                <Button Content="Найти" Command="{Binding SearchCommand}" 
+                        Style="{StaticResource PrimaryButton}" Width="80" Margin="0,0,10,0"/>
+                <Button Content="Сбросить" Command="{Binding ResetSearchCommand}" 
+                        Style="{StaticResource SecondaryButton}" Width="80"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Список активностей с альтернативной подсветкой строк -->
+        <ListView Grid.Row="3" ItemsSource="{Binding Activities}" 
+                  SelectedItem="{Binding SelectedActivity}"
+                  Margin="0,0,0,15"
+                  BorderBrush="#BDC3C7"
+                  BorderThickness="1"
+                  Background="White">
+            <ListView.ItemContainerStyle>
+                <Style TargetType="ListViewItem">
+                    <Setter Property="Background" Value="White"/>
+                    <Style.Triggers>
+                        <Trigger Property="IsSelected" Value="True">
+                            <Setter Property="Background" Value="#3498DB"/>
+                            <Setter Property="Foreground" Value="White"/>
+                        </Trigger>
+                        <Trigger Property="ItemsControl.AlternationIndex" Value="1">
+                            <Setter Property="Background" Value="#F9F9F9"/>
+                        </Trigger>
+                    </Style.Triggers>
+                </Style>
+            </ListView.ItemContainerStyle>
+
+            <ListView.ContextMenu>
+                <ContextMenu Background="White">
+                    <MenuItem Header="✏️ Редактировать" Command="{Binding EditCommand}" 
+                              Background="White" Foreground="#2C3E50">
+                        <MenuItem.Icon>
+                            <TextBlock Text="✏️"/>
+                        </MenuItem.Icon>
+                    </MenuItem>
+                    <MenuItem Header="🗑️ Удалить" Command="{Binding DeleteCommand}" 
+                              CommandParameter="{Binding SelectedItem, RelativeSource={RelativeSource AncestorType=ContextMenu}}"
+                              Background="White" Foreground="#E74C3C">
+                        <MenuItem.Icon>
+                            <TextBlock Text="🗑️"/>
+                        </MenuItem.Icon>
+                    </MenuItem>
+                </ContextMenu>
+            </ListView.ContextMenu>
+
+            <ListView.View>
+                <GridView>
+                    <GridViewColumn Header="ID" DisplayMemberBinding="{Binding Id}" Width="60"/>
+                    <GridViewColumn Header="👤 Пользователь" DisplayMemberBinding="{Binding UserFullName}" Width="180"/>
+                    <GridViewColumn Header="🏃 Тип" DisplayMemberBinding="{Binding Type}" Width="130"/>
+                    <GridViewColumn Header="🔥 Калории" Width="100">
+                        <GridViewColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock>
+                                    <TextBlock.Text>
+                                        <MultiBinding StringFormat="{}{0} ккал">
+                                            <Binding Path="Calories"/>
+                                        </MultiBinding>
+                                    </TextBlock.Text>
+                                    <TextBlock.Style>
+                                        <Style TargetType="TextBlock">
+                                            <Setter Property="Foreground" Value="#E67E22"/>
+                                            <Setter Property="FontWeight" Value="Bold"/>
+                                        </Style>
+                                    </TextBlock.Style>
+                                </TextBlock>
+                            </DataTemplate>
+                        </GridViewColumn.CellTemplate>
+                    </GridViewColumn>
+                    <GridViewColumn Header="📅 Дата" Width="110">
+                        <GridViewColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding Date, StringFormat=dd.MM.yyyy}" Foreground="#7F8C8D"/>
+                            </DataTemplate>
+                        </GridViewColumn.CellTemplate>
+                    </GridViewColumn>
+                </GridView>
+            </ListView.View>
+        </ListView>
+
+        <!-- Панель пагинации -->
+        <Border Grid.Row="4" Background="White" CornerRadius="8" Padding="10">
+            <Border.Effect>
+                <DropShadowEffect BlurRadius="5" ShadowDepth="2" Opacity="0.1"/>
+            </Border.Effect>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                <Button Content="⏮️" Command="{Binding FirstPageCommand}" 
+                        Style="{StaticResource SecondaryButton}" Width="40" Margin="2"/>
+                <Button Content="◀" Command="{Binding PrevPageCommand}" 
+                        Style="{StaticResource SecondaryButton}" Width="40" Margin="2"/>
+                <Border Background="#3498DB" CornerRadius="5" Padding="15,5" Margin="10,0">
+                    <TextBlock Text="{Binding PageInfo}" Foreground="White" FontWeight="Bold"/>
+                </Border>
+                <Button Content="▶" Command="{Binding NextPageCommand}" 
+                        Style="{StaticResource SecondaryButton}" Width="40" Margin="2"/>
+                <Button Content="⏭️" Command="{Binding LastPageCommand}" 
+                        Style="{StaticResource SecondaryButton}" Width="40" Margin="2"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>
